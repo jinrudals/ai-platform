@@ -11,6 +11,7 @@ setup:
 	go install github.com/pressly/goose/v3/cmd/goose@latest
 	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest
 	cd web && npm ci
+	git config core.hooksPath .githooks
 	go build $(GO_PKGS)
 
 check:

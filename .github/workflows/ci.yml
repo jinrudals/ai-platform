@@ -1,0 +1,48 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install dependencies and tools
+        run: make setup
+      - name: Check
+        run: make check
+      - name: Generated code is up to date
+        run: |
+          if ls db/queries/*.sql >/dev/null 2>&1; then
+            sqlc generate
+            git diff --exit-code
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate greenfield documents
+        run: python3 scripts/check_artifacts.py docs/greenfield
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
