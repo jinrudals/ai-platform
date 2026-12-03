@@ -33,13 +33,47 @@ Agent rules are in `AGENTS.md` (`CLAUDE.md` imports it). `make setup` enables th
 
 ## Similar projects
 
-Related open-source projects, for context and comparison. ai-platform is aimed at closed corporate networks, where a DMZ proxy is the only path out.
+Related open-source projects, grouped by the part of the problem they address, for context and comparison. ai-platform is aimed at closed corporate networks, where a DMZ proxy is the only path out. Descriptions come from each project's GitHub description; check each project for its current scope and license.
+
+### LLM gateways and proxies
 
 | Project | What it is |
 |---|---|
 | [LiteLLM](https://github.com/BerriAI/litellm) | AI gateway that calls 100+ LLM APIs in the OpenAI format, with cost tracking, guardrails, load balancing and logging. |
+| [OmniRoute](https://github.com/cheaper-inference/OmniRoute) | AI gateway with one OpenAI-compatible endpoint for many providers and models, smart routing, quota-aware fallback and caching. Works with Claude Code, Codex, Cursor, Cline and Copilot. |
+| [Portkey AI Gateway](https://github.com/Portkey-AI/gateway) | AI gateway with integrated guardrails that routes to many LLMs through one API. |
+| [Bifrost](https://github.com/maximhq/bifrost) | LLM, MCP and agent gateway with failover, load balancing, semantic caching, virtual keys and budgets. |
+| [Kong](https://github.com/Kong/kong) | API and AI gateway. |
+| [Apache APISIX](https://github.com/apache/apisix) | Cloud-native API gateway and AI gateway. |
+| [Envoy AI Gateway](https://github.com/theagentrouter/agent-router) | Unified access to generative AI services, built on Envoy Gateway. |
+
+### MCP gateways and registries
+
+| Project | What it is |
+|---|---|
+| [IBM ContextForge](https://github.com/IBM/mcp-context-forge) | Gateway, registry and proxy in front of MCP, A2A and REST/gRPC APIs, with centralized discovery, guardrails and plugins. |
+| [Docker MCP Gateway](https://github.com/docker/mcp-gateway) | `docker mcp` CLI plugin and MCP gateway. |
+| [Microsoft MCP Gateway](https://github.com/microsoft/mcp-gateway) | Reverse proxy and management layer for MCP servers in Kubernetes, with session-aware routing and lifecycle management. |
+| [agentgateway](https://github.com/agentgateway/agentgateway) | Agentic proxy for AI agents and MCP servers. |
+| [Lasso MCP Gateway](https://github.com/lasso-security/mcp-gateway) | Plugin-based gateway that orchestrates other MCP servers. |
+| [MetaMCP](https://github.com/metatool-ai/metamcp) | MCP aggregator, orchestrator, middleware and gateway in one Docker image (archived). |
+
+### Governance, observability and cost
+
+| Project | What it is |
+|---|---|
 | [Obot](https://github.com/obot-platform/obot) | AI governance platform. |
-| [OmniRoute](https://github.com/cheaper-inference/OmniRoute) | Open-source AI gateway: one OpenAI-compatible endpoint for many providers and models, with smart routing, quota-aware fallback and caching. Works with Claude Code, Codex, Cursor, Cline and Copilot. |
+| [Langfuse](https://github.com/langfuse/langfuse) | AI engineering platform with an AI gateway, agent observability, evals, and prompt and skill management. |
+| [Helicone](https://github.com/Helicone/helicone) | LLM observability platform for monitoring, evaluation and experimentation. |
+| [TensorZero](https://github.com/tensorzero/tensorzero) | LLMOps platform combining an LLM gateway, observability, evaluation and optimization (archived). |
+
+### Redaction and guardrails
+
+| Project | What it is |
+|---|---|
+| [Presidio](https://github.com/data-privacy-stack/presidio) | Framework for detecting, redacting, masking and anonymizing sensitive data (PII) in text, images and structured data. |
+| [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) | Library for programmable safety and security controls on LLM and agentic applications. |
+| [LLM Guard](https://github.com/protectai/llm-guard) | Security toolkit for LLM interactions (archived). |
 
 What ai-platform sets out to combine in one place: reversible redaction of outbound requests, fail-closed audit of every request, budgets and model switching, an administrator-controlled MCP catalog with per-user and group enablement, and a skill registry. See [`docs/greenfield/vision.md`](docs/greenfield/vision.md).
 
