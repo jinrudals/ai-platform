@@ -1,2 +1,5 @@
 .worktrees
 *.pyc
+/bin/
+node_modules/
+web/dist/
