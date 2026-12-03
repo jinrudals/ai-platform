@@ -31,6 +31,20 @@ Requires Go, Node.js with npm, Docker and make.
 
 Agent rules are in `AGENTS.md` (`CLAUDE.md` imports it). `make setup` enables the git hooks in `.githooks/`. Work happens in git worktrees under `.worktrees/`, never directly on `main`.
 
+## Similar projects
+
+Related open-source projects, for context and comparison. ai-platform is aimed at closed corporate networks, where a DMZ proxy is the only path out.
+
+| Project | What it is |
+|---|---|
+| [LiteLLM](https://github.com/BerriAI/litellm) | AI gateway that calls 100+ LLM APIs in the OpenAI format, with cost tracking, guardrails, load balancing and logging. |
+| [Obot](https://github.com/obot-platform/obot) | AI governance platform. |
+| [Portkey AI Gateway](https://github.com/Portkey-AI/gateway) | AI gateway with integrated guardrails that routes to many LLMs through one API. |
+| [Bifrost](https://github.com/maximhq/bifrost) | LLM, MCP and agent gateway with failover, virtual keys and budgets. |
+| [IBM ContextForge](https://github.com/IBM/mcp-context-forge) | Gateway, registry and proxy in front of MCP, A2A and REST/gRPC APIs. |
+
+What ai-platform sets out to combine in one place: reversible redaction of outbound requests, fail-closed audit of every request, budgets and model switching, an administrator-controlled MCP catalog with per-user and group enablement, and a skill registry. See [`docs/greenfield/vision.md`](docs/greenfield/vision.md).
+
 ## License
 
 Apache License 2.0; see [LICENSE](LICENSE).
