@@ -39,9 +39,7 @@ Related open-source projects, for context and comparison. ai-platform is aimed a
 |---|---|
 | [LiteLLM](https://github.com/BerriAI/litellm) | AI gateway that calls 100+ LLM APIs in the OpenAI format, with cost tracking, guardrails, load balancing and logging. |
 | [Obot](https://github.com/obot-platform/obot) | AI governance platform. |
-| [Portkey AI Gateway](https://github.com/Portkey-AI/gateway) | AI gateway with integrated guardrails that routes to many LLMs through one API. |
-| [Bifrost](https://github.com/maximhq/bifrost) | LLM, MCP and agent gateway with failover, virtual keys and budgets. |
-| [IBM ContextForge](https://github.com/IBM/mcp-context-forge) | Gateway, registry and proxy in front of MCP, A2A and REST/gRPC APIs. |
+| [OmniRoute](https://github.com/cheaper-inference/OmniRoute) | Open-source AI gateway: one OpenAI-compatible endpoint for many providers and models, with smart routing, quota-aware fallback and caching. Works with Claude Code, Codex, Cursor, Cline and Copilot. |
 
 What ai-platform sets out to combine in one place: reversible redaction of outbound requests, fail-closed audit of every request, budgets and model switching, an administrator-controlled MCP catalog with per-user and group enablement, and a skill registry. See [`docs/greenfield/vision.md`](docs/greenfield/vision.md).
 
